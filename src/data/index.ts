@@ -25,12 +25,13 @@ export const personalInfo = {
   photo2: '/images/personal/Me-Image2.jpg',
 
   cvPath: '/documents/Myriam_Youssef_CV.pdf',
+  portfolioPdf: '/documents/Myriam_Youssef_Portfolio.pdf',
 
   github:   'https://github.com/myriam-hamam',
   linkedin: 'https://www.linkedin.com/in/myriam-hamam/',
 
   stats: {
-    projects:       5,
+    projects:       8,
     certifications: 8,
     technologies:   25,
     repositories:   15,
@@ -135,6 +136,32 @@ export const skillCategories: { id: string; label: string; color: string; skills
       { name: 'HTML5 / CSS3',          tier: 'Working knowledge' },
       { name: 'Tailwind CSS',          tier: 'Working knowledge' },
       { name: 'Flutter / Dart',        tier: 'Familiar' },
+    ],
+  },
+  {
+    id: 'networking',
+    label: 'Networking',
+    color: 'from-orange-500 to-red-400',
+    skills: [
+      { name: 'Cisco Packet Tracer',   tier: 'Working knowledge' },
+      { name: 'VLSM & subnetting',     tier: 'Working knowledge' },
+      { name: 'VLANs, trunks & LACP',  tier: 'Working knowledge' },
+      { name: 'OSPF / EIGRP',          tier: 'Working knowledge' },
+      { name: 'DHCP, NAT/PAT',         tier: 'Working knowledge' },
+      { name: 'IPsec site-to-site VPN', tier: 'Familiar' },
+    ],
+  },
+  {
+    id: 'data-bi',
+    label: 'Data & Tools',
+    color: 'from-yellow-500 to-amber-400',
+    skills: [
+      { name: 'Power BI',              tier: 'Working knowledge' },
+      { name: 'Pandas',                tier: 'Working knowledge' },
+      { name: 'Jira',                  tier: 'Working knowledge' },
+      { name: 'Postman',               tier: 'Working knowledge' },
+      { name: 'Figma',                 tier: 'Familiar' },
+      { name: 'Android (Java / XML)',  tier: 'Familiar' },
     ],
   },
   {
@@ -429,6 +456,57 @@ export const projects: Project[] = [
       'OpenCV fallback version with dwell-to-select buttons',
     ],
   },
+  {
+    id:       6,
+    title:    'Advanced Network Design',
+    desc:     'Enterprise network for a university HQ and branch in Cisco Packet Tracer: VLANs, OSPF/EIGRP, DHCP, NAT, site-to-site VPN and network services.',
+    longDesc: 'University project for Computer Networks (CSC230). Designed, built and documented an enterprise network in 11 parts, from VLSM addressing to a full handover document.',
+    category: ['Networking'],
+    tech:     ['Cisco Packet Tracer', 'VLSM', 'VLANs', 'OSPF', 'EIGRP', 'LACP', 'NAT/PAT', 'IPsec VPN'],
+    image:    '/images/projects/network-topology.jpg',
+    github:   'https://github.com/myriam-hamam/Advanced-Network-Design',
+    live:     null,
+    featured: false,
+    achievements: [
+      'VLSM plan, VLANs, trunks, inter-VLAN routing and EtherChannel (LACP)',
+      'OSPF and EIGRP with route redistribution; centralized DHCP with relay',
+      'Site-to-site IPsec VPN, NAT/PAT, DNS, web, email, NTP and Syslog servers',
+    ],
+  },
+  {
+    id:       7,
+    title:    'E-commerce Customer Behaviour BI',
+    desc:     'Business intelligence analysis of e-commerce customer data: data preparation in Python and an interactive Power BI report.',
+    longDesc: 'University project for Business Intelligence. Cleaned and analysed a customer behaviour dataset in a Jupyter notebook, then built a Power BI report and presented the findings.',
+    category: ['Data & BI'],
+    tech:     ['Python', 'Pandas', 'scikit-learn', 'Power BI', 'Jupyter'],
+    image:    null,
+    github:   'https://github.com/myriam-hamam/BI-Project',
+    live:     null,
+    featured: false,
+    achievements: [
+      'Data cleaning and preparation in a Jupyter notebook',
+      'Interactive Power BI report (.pbix) with customer insights',
+      'Written report and presentation of the results',
+    ],
+  },
+  {
+    id:       8,
+    title:    'E-Learning Platform — Project Management',
+    desc:     'Full project management package for an e-learning platform: charter, scope baseline, schedule and cost baselines, CPM and RACI.',
+    longDesc: 'University project for Software Project Management. Planned an e-learning platform project end to end and documented it with standard project management artefacts.',
+    category: ['Project Management'],
+    tech:     ['Project Charter', 'WBS & Scope', 'CPM', 'RACI', 'Cost Baseline'],
+    image:    null,
+    github:   'https://github.com/myriam-hamam/Software-Project-management',
+    live:     null,
+    featured: false,
+    achievements: [
+      'Project charter, scope baseline and activity list',
+      'Critical path (CPM), schedule and cost baselines',
+      'RAM/RACI matrix and subsidiary management plans',
+    ],
+  },
 ];
 
 // ──────────────────────────────────────────────────────────────
@@ -486,6 +564,7 @@ export const experiences = [
 // ──────────────────────────────────────────────────────────────
 export const coursework = [
   'Software Engineering Principles',
+  'Object-Oriented Programming & Design Patterns',
   'Software Design',
   'Software Architecture',
   'System Analysis & Design',
@@ -497,6 +576,7 @@ export const coursework = [
   'Operating Systems',
   'Computer Networks',
   'Database Systems',
+  'Mobile Development',
   'Artificial Intelligence',
   'Business Intelligence',
 ];
@@ -549,4 +629,75 @@ export const courseTopics = [
       },
     ],
   },
+];
+
+// ──────────────────────────────────────────────────────────────
+// SOFT SKILLS
+// ──────────────────────────────────────────────────────────────
+export const softSkills = [
+  { name: 'Problem Solving',     icon: 'Brain',         color: 'from-blue-500 to-cyan-400' },
+  { name: 'Communication',       icon: 'MessageSquare', color: 'from-emerald-500 to-teal-400' },
+  { name: 'Teamwork',            icon: 'Users',         color: 'from-violet-500 to-purple-400' },
+  { name: 'Fast Learner',        icon: 'Zap',           color: 'from-yellow-500 to-orange-400' },
+  { name: 'Attention to Detail', icon: 'Star',          color: 'from-pink-500 to-rose-400' },
+  { name: 'Adaptability',        icon: 'RefreshCw',     color: 'from-cyan-500 to-blue-400' },
+  { name: 'Goal-Oriented',       icon: 'Target',        color: 'from-orange-500 to-amber-400' },
+  { name: 'Time Management',     icon: 'Clock',         color: 'from-teal-500 to-emerald-400' },
+];
+
+// ──────────────────────────────────────────────────────────────
+// CURRENTLY EXPLORING
+// ──────────────────────────────────────────────────────────────
+export const currentlyExploring = [
+  { title: 'Agentic AI Systems', desc: 'Multi-agent orchestration with LangGraph and local LLMs, with safety gates and human approval.', icon: 'Bot' },
+  { title: 'Cloud & DevOps', desc: 'Docker, CI/CD with GitHub Actions, and cloud architecture on AWS and Google Cloud.', icon: 'Cloud' },
+  { title: 'System Design', desc: 'Scalable backend design, microservices trade-offs, caching and database design.', icon: 'Server' },
+  { title: 'Workflow Automation', desc: 'n8n and API-based automations that connect business tools like Google Sheets and email.', icon: 'GitBranch' },
+  { title: 'Test Automation', desc: 'UI automation with Selenium and integration testing with real databases in CI.', icon: 'Shield' },
+  { title: 'Secure Sandboxing', desc: 'Isolating containers with rootless Docker and controlled execution environments.', icon: 'Cpu' },
+];
+
+// ──────────────────────────────────────────────────────────────
+// ACHIEVEMENTS
+// ──────────────────────────────────────────────────────────────
+export const achievements = [
+  { title: 'Build with AI — Masr Edition', desc: 'Took part in the Google for Developers & ITI program (5,000+ registered developers in Egypt) on Gemini and Google Cloud.', year: '2026', icon: 'Award', color: 'from-green-500 to-emerald-400' },
+  { title: 'Two Internships in 2026', desc: 'Odoo Developer Intern at Centione and the CIB Summer Internship (Generative AI track).', year: '2026', icon: 'Rocket', color: 'from-blue-500 to-cyan-400' },
+  { title: 'API with 80 Automated Tests', desc: 'Inventory Management API with unit and integration tests against real PostgreSQL, running in CI on every push.', year: '2026', icon: 'Shield', color: 'from-violet-500 to-purple-400' },
+  { title: '8 Certificates & Training Programs', desc: 'IBM SkillsBuild certificates plus Google, AWS Academy and Cisco training.', year: '2026', icon: 'Star', color: 'from-yellow-500 to-orange-400' },
+  { title: 'Academic Project Manager', desc: 'Led planning, analysis, documentation and testing for team software projects at MIU.', year: '2024–2025', icon: 'Code2', color: 'from-orange-500 to-amber-400' },
+  { title: 'Math Lab Co-Assistant', desc: 'Helping students in lab sessions at Misr International University.', year: '2025–Present', icon: 'Award', color: 'from-pink-500 to-rose-400' },
+];
+
+// ──────────────────────────────────────────────────────────────
+// FAQ ITEMS
+// ──────────────────────────────────────────────────────────────
+export const faqItems = [
+  { q: 'Are you available for freelance work or internships?', a: 'Yes. I am open to graduate roles, internships and small-to-medium freelance projects, especially backend, API, testing and automation work. Use the Contact section.' },
+  { q: 'What technologies do you specialize in?', a: 'Backend development with C#/ASP.NET Core, Java and Python, relational databases (PostgreSQL, MySQL), automated testing (xUnit, JUnit, pytest, Selenium) and CI with GitHub Actions. I also build automations that use AI models carefully.' },
+  { q: 'Can you work remotely with international teams?', a: 'Yes. I work remotely from Cairo (UTC+2), write clear updates in English, and use GitHub for code review and collaboration.' },
+  { q: 'What is your academic background?', a: 'Final-year B.Sc. Computer Science student at Misr International University, majoring in Software Engineering with a minor in Software Development. Expected graduation: 2027.' },
+  { q: 'Have you worked with clients before?', a: 'Not as a freelancer yet. My experience comes from two internships, university projects and my own projects, which you can check on GitHub. For a first project I keep the scope small and clear.' },
+  { q: 'How quickly do you respond to messages?', a: 'Usually within a day. You can also email me directly at myriamhamam20@gmail.com.' },
+];
+
+// ──────────────────────────────────────────────────────────────
+// GITHUB
+// ──────────────────────────────────────────────────────────────
+export const pinnedRepos = [
+  { name: 'inventory-api', desc: 'ASP.NET Core REST API with ledger-based stock and 80 tests', lang: 'C#', color: '#178600' },
+  { name: 'RecruitmentSystem', desc: 'Java OOP system with design patterns, JUnit and CI', lang: 'Java', color: '#b07219' },
+  { name: 'TripLink', desc: 'PHP/MySQL travel booking app with secure login', lang: 'PHP', color: '#4F5D95' },
+  { name: 'Blink-to-Click', desc: 'Hands-free clicking with blink detection', lang: 'Python', color: '#3572A5' },
+];
+
+// Share of my public repositories by main language (counted by repo).
+export const langStats = [
+  { lang: 'Python', pct: 25, color: '#3572A5' },
+  { lang: 'HTML/CSS', pct: 25, color: '#e34c26' },
+  { lang: 'C#', pct: 8, color: '#178600' },
+  { lang: 'Java', pct: 8, color: '#b07219' },
+  { lang: 'PHP', pct: 8, color: '#4F5D95' },
+  { lang: 'TypeScript', pct: 8, color: '#3178c6' },
+  { lang: 'Other', pct: 18, color: '#64748b' },
 ];

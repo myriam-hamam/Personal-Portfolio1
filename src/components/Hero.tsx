@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   MapPin, Download, Mail, ChevronDown, Github, Linkedin,
-  Code2, Database, Cpu, Globe, Star, GitBranch
+  Code2, Database, Cpu, Globe, Star, GitBranch, Play, X
 } from 'lucide-react';
 import { personalInfo } from '../data';
 
@@ -125,6 +125,15 @@ function TypingText({ texts }: { texts: string[] }) {
 }
 
 export default function Hero() {
+  const [showIntro, setShowIntro] = useState(false);
+
+  useEffect(() => {
+    if (!showIntro) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setShowIntro(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showIntro]);
+
 
   const stats = [
     { value: personalInfo.stats.projects, label: 'Projects', suffix: '' },
@@ -283,6 +292,17 @@ export default function Hero() {
                   className="w-full h-full object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/30 to-transparent" />
+                <button
+                  onClick={() => setShowIntro(true)}
+                  className="absolute bottom-4 left-4 flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full bg-slate-950/70 backdrop-blur-md border border-blue-500/40 text-white text-xs font-semibold hover:bg-blue-600/80 hover:border-blue-400 transition-all duration-300"
+                  aria-label="Watch my 1-minute introduction video"
+                >
+                  <span className="relative flex w-7 h-7 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-cyan-400">
+                    <span className="absolute inset-0 rounded-full bg-blue-400/60 animate-ping" />
+                    <Play size={13} className="relative ml-0.5" fill="currentColor" />
+                  </span>
+                  1-min intro
+                </button>
               </div>
 
               {/* Floating badge */}
@@ -323,6 +343,44 @@ export default function Hero() {
           ))}
         </motion.div>
       </div>
+
+      {/* Intro video */}
+      <AnimatePresence>
+        {showIntro && (
+          <motion.div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowIntro(false)}
+          >
+            <motion.div
+              className="relative w-full max-w-4xl"
+              initial={{ scale: 0.92, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.92, y: 20 }}
+              transition={{ type: 'spring', damping: 22, stiffness: 260 }}
+              onClick={e => e.stopPropagation()}
+            >
+              <button
+                onClick={() => setShowIntro(false)}
+                className="absolute -top-11 right-0 p-2 text-slate-300 hover:text-white transition-colors"
+                aria-label="Close video"
+              >
+                <X size={24} />
+              </button>
+              <video
+                src="/videos/intro.mp4"
+                poster="/videos/intro-poster.jpg"
+                controls
+                autoPlay
+                playsInline
+                className="w-full rounded-2xl border border-blue-500/30 shadow-2xl shadow-blue-500/20"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Scroll indicator */}
       <motion.button

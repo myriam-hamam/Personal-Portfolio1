@@ -31,7 +31,7 @@ export const personalInfo = {
   linkedin: 'https://www.linkedin.com/in/myriam-hamam/',
 
   stats: {
-    projects:       8,
+    projects:       9,
     certifications: 8,
     technologies:   25,
     repositories:   15,
@@ -358,6 +358,7 @@ export type Project = {
   github: string | null;
   live: string | null;
   note?: string;
+  solo?: boolean;
   featured: boolean;
   achievements: string[];
 };
@@ -365,6 +366,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id:       1,
+    solo:     true,
     title:    'Inventory Management API',
     desc:     'REST API for products, suppliers and stock movements where current stock is always calculated from an audit ledger.',
     longDesc: 'Solo project. Stored stock counts drift from reality and concurrent requests can push stock below zero. This API records every movement (In, Out, Adjust) in an immutable ledger, calculates stock as SUM(Delta), and refuses negative stock even under concurrency. Layered architecture: Api → Application → Domain ← Infrastructure.',
@@ -383,6 +385,7 @@ export const projects: Project[] = [
   },
   {
     id:       2,
+    solo:     true,
     title:    'Customer Message Triage',
     desc:     'Python tool that classifies customer emails, extracts the details and drafts a reply that a person approves before anything is sent.',
     longDesc: 'Solo project, built as a demo of the automation I offer to small businesses. Pipeline: ingest → classify → extract → draft → human review → log. Uses the Gemini API with rule-based fallbacks and validates every AI response. Repository is private; a code walkthrough is available on request.',
@@ -407,6 +410,7 @@ export const projects: Project[] = [
   },
   {
     id:       3,
+    solo:     true,
     title:    'Recruitment System',
     desc:     'Java recruitment system where candidates and recruiters register, log in, search and filter users, with data saved between runs.',
     longDesc: 'Solo project. Built around object-oriented design: an abstract User class with Candidate and Recruiter, a Factory for validated creation, a Singleton store and a separate login service. Passwords are stored as hashes.',
@@ -424,6 +428,7 @@ export const projects: Project[] = [
   },
   {
     id:       4,
+    solo:     true,
     title:    'TripLink — Travel Booking',
     desc:     'Multi-page travel booking site: sign-up and login, then adding and browsing flights and hotel stays.',
     longDesc: 'Solo project. Server-rendered PHP app with a MySQL schema for users, flights and hotels, built with basic web security in mind.',
@@ -441,6 +446,7 @@ export const projects: Project[] = [
   },
   {
     id:       5,
+    solo:     true,
     title:    'Blink-to-Click',
     desc:     'Hands-free mouse control for people with limited hand mobility: a webcam tracks the eyes and a deliberate blink becomes a click.',
     longDesc: 'Solo project. MediaPipe Face Mesh finds the eye landmarks and the Eye Aspect Ratio detects a blink over several frames. Three prototypes: a desktop app that clicks the real mouse with spoken feedback, a browser app with voice commands (Flask + Web Speech API), and a Flutter UI.',
@@ -454,6 +460,25 @@ export const projects: Project[] = [
       'Eye Aspect Ratio blink detection with frame thresholds',
       'Real mouse clicks and text-to-speech feedback on desktop',
       'OpenCV fallback version with dwell-to-select buttons',
+    ],
+  },
+  {
+    id:       9,
+    solo:     true,
+    title:    'AURA — Luxury E-Commerce',
+    desc:     'Luxury e-commerce web app with product search and filters, cart and wishlist, user accounts, order tracking and a multi-step checkout.',
+    longDesc: 'Solo project. A React + TypeScript storefront with a premium UI: interactive 3D elements, smooth animations, dark and light mode. Supabase handles authentication and data; Zustand manages cart and wishlist state.',
+    category: ['Web'],
+    tech:     ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase', 'Zustand', 'React Router', 'Three.js', 'GSAP', 'Framer Motion'],
+    image:    '/images/projects/aura-home.jpg',
+    github:   null,
+    live:     'https://aura-luxury-ecommercee.vercel.app',
+    note:     'Private repo',
+    featured: false,
+    achievements: [
+      'Product search, filtering and sorting; cart and wishlist with Zustand',
+      'Supabase authentication, profile, order history and status tracking',
+      'Interactive 3D elements (react-three-fiber) and GSAP / Framer Motion animations',
     ],
   },
   {
@@ -700,4 +725,58 @@ export const langStats = [
   { lang: 'PHP', pct: 8, color: '#4F5D95' },
   { lang: 'TypeScript', pct: 8, color: '#3178c6' },
   { lang: 'Other', pct: 18, color: '#64748b' },
+];
+
+// ──────────────────────────────────────────────────────────────
+// CODING PROFILES
+// ──────────────────────────────────────────────────────────────
+export const codingProfiles = [
+  {
+    name:       'LeetCode',
+    username:   'myriam-hamam',
+    logo:       'LC',
+    url:        'https://leetcode.com/myriam-hamam',
+    color:      'from-yellow-500 to-orange-500',
+    badge:      'Beginner',
+    badgeColor: 'from-yellow-600 to-orange-600',
+    desc:       'Practicing algorithmic problem solving and data structures.',
+    note:       'Building problem-solving fundamentals',
+    stats:      [{ value: '20+', label: 'Solved' }, { value: 'Easy', label: 'Level' }],
+  },
+  {
+    name:       'HackerRank',
+    username:   'myriam-hamam',
+    logo:       'HR',
+    url:        'https://hackerrank.com/myriam-hamam',
+    color:      'from-green-500 to-emerald-500',
+    badge:      '3★ Java',
+    badgeColor: 'from-green-600 to-emerald-600',
+    desc:       'Completed Java and SQL certification challenges.',
+    note:       null,
+    stats:      [{ value: '3★', label: 'Java' }, { value: '2★', label: 'SQL' }],
+  },
+  {
+    name:       'GitHub',
+    username:   'myriam-hamam',
+    logo:       'GH',
+    url:        'https://github.com/myriam-hamam',
+    color:      'from-slate-500 to-slate-700',
+    badge:      'Active',
+    badgeColor: 'from-slate-600 to-slate-800',
+    desc:       'Personal and university project repositories.',
+    note:       null,
+    stats:      [{ value: '15+', label: 'Repos' }, { value: '9', label: 'Projects' }],
+  },
+  {
+    name:       'Kaggle',
+    username:   'myriamhamam',
+    logo:       'KG',
+    url:        'https://www.kaggle.com/myriamhamam',
+    color:      'from-cyan-500 to-blue-500',
+    badge:      'Novice',
+    badgeColor: 'from-cyan-600 to-blue-600',
+    desc:       'Exploring ML datasets and data science competitions.',
+    note:       'Starting data science journey',
+    stats:      [{ value: 'Novice', label: 'Rank' }, { value: '3+', label: 'Notebooks' }],
+  },
 ];

@@ -1,17 +1,23 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 import { useTheme } from './hooks/useTheme';
 import LoadingScreen from './components/LoadingScreen';
-import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 
 const About = lazy(() => import('./components/About'));
 const Education = lazy(() => import('./components/Education'));
-const Services = lazy(() => import('./components/Services'));
-const Projects = lazy(() => import('./components/Projects'));
-const Experience = lazy(() => import('./components/Experience'));
 const Skills = lazy(() => import('./components/Skills'));
+const SoftSkills = lazy(() => import('./components/SoftSkills'));
+const CurrentlyExploring = lazy(() => import('./components/CurrentlyExploring'));
+const Services = lazy(() => import('./components/Services'));
 const Certifications = lazy(() => import('./components/Certifications'));
+const Projects = lazy(() => import('./components/Projects'));
+const GitHub = lazy(() => import('./components/GitHub'));
+const Experience = lazy(() => import('./components/Experience'));
+const Achievements = lazy(() => import('./components/Achievements'));
+const Resume = lazy(() => import('./components/Resume'));
+const Testimonials = lazy(() => import('./components/Testimonials'));
+const FAQ = lazy(() => import('./components/FAQ'));
 const Contact = lazy(() => import('./components/Contact'));
 const Footer = lazy(() => import('./components/Footer'));
 
@@ -35,19 +41,25 @@ export default function App() {
   return (
     <div className={`${theme} min-h-screen bg-slate-950 text-slate-100`}>
       <LoadingScreen done={loaded} />
-      <CustomCursor />
       <Navbar theme={theme} onToggleTheme={toggle} />
 
       <main>
         <Hero />
         <Suspense fallback={<SectionFallback />}>
           <About />
-          <Services />
-          <Projects />
-          <Experience />
           <Education />
           <Skills />
+          <SoftSkills />
+          <CurrentlyExploring />
+          <Services />
           <Certifications />
+          <Projects />
+          <GitHub />
+          <Experience />
+          <Achievements />
+          <Resume />
+          <Testimonials />
+          <FAQ />
           <Contact />
         </Suspense>
       </main>

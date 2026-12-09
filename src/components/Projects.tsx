@@ -4,7 +4,7 @@ import { Github, ExternalLink, ChevronDown, ChevronUp, Star, Code2, Network, Cpu
 import type { LucideIcon } from 'lucide-react';
 import { projects } from '../data';
 
-const categories = ['All', 'Backend', 'AI & Automation', 'Testing', 'Web'];
+const categories = ['All', 'Backend', 'AI & Automation', 'Testing', 'Web', 'Networking', 'Data & BI', 'Project Management'];
 
 function ProjectPlaceholder({ category }: { category: string[] }) {
   const cat = category[0];
@@ -18,6 +18,8 @@ function ProjectPlaceholder({ category }: { category: string[] }) {
     'AI & Automation': { gradient: 'from-pink-900/60 to-rose-900/40', Icon: Cpu },
     'Testing': { gradient: 'from-violet-900/60 to-purple-900/40', Icon: Code2 },
     'Web': { gradient: 'from-blue-900/60 to-indigo-900/40', Icon: Globe },
+    'Data & BI': { gradient: 'from-orange-900/60 to-amber-900/40', Icon: Database },
+    'Project Management': { gradient: 'from-slate-800 to-slate-900', Icon: Code2 },
     'Software Engineering': { gradient: 'from-slate-800 to-slate-900', Icon: Code2 },
     'Web Development': { gradient: 'from-blue-900/60 to-indigo-900/40', Icon: Globe },
   };
@@ -58,7 +60,7 @@ export default function Projects() {
             Featured <span className="gradient-text">Projects</span>
           </h2>
           <p className="section-subheading">
-            Projects chosen for what they show about engineering. Each one is my own work, and the code is linked so you can check it.
+            Projects chosen for what they show about engineering. The code and files are linked so you can check them yourself.
           </p>
         </motion.div>
 
@@ -255,7 +257,7 @@ export default function Projects() {
                         </div>
                       </div>
 
-                      <p className="text-blue-400/80 text-[11px] font-mono mb-1.5">Solo project</p>
+                      <p className="text-blue-400/80 text-[11px] font-mono mb-1.5">{project.id <= 5 ? 'Solo project' : 'University project'}</p>
                       <p className="text-slate-500 text-xs mb-3 leading-relaxed">{project.desc}</p>
                       <ul className="space-y-1 mb-3">
                         {project.achievements.map((a, j) => (

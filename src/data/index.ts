@@ -1,5 +1,6 @@
 // ============================================================
 // src/data/index.ts — Central data file for the portfolio
+// Everything here is backed by a repo, a certificate or my CV.
 // ============================================================
 
 // ──────────────────────────────────────────────────────────────
@@ -8,155 +9,146 @@
 export const personalInfo = {
   name: 'Myriam Hamam',
   location: 'Cairo, Egypt',
-  email: 'Myriamhmam20@gmail.com',
-  universityEmail: 'myriam.hamam@student.miu.edu.eg',
-  phone: '+20 1211439274',
+  email: 'myriamhamam20@gmail.com',
 
   typingRoles: [
-    'Senior Software Engineer',
-    'Full Stack Developer',
-    'Frontend Developer',
-    'AI Enthusiast',
+    'Software Engineer',
+    'Backend Developer',
+    'API & Automation Developer',
+    'Full-Stack Developer',
   ],
 
   summary:
-    'Senior Software Engineering student focused on Full Stack Development, AI, and building modern web applications that solve real-world problems.',
+    'Final-year Software Engineering student at MIU (graduating 2027). I build backend systems and APIs in C#/.NET, Java and Python, and I turn messy business processes into reliable, tested software.',
 
   photo:  '/images/personal/1781819908438.jpg',
   photo2: '/images/personal/Me-Image2.jpg',
 
-  cvPath:          '/documents/Myriam_Hamam_CV_Updated.pdf',
-  coverLetterPath: '/documents/Cover_Letter_Myriam_Hamam_UPDATED.pdf',
+  cvPath: '/documents/Myriam_Youssef_CV.pdf',
 
   github:   'https://github.com/myriam-hamam',
   linkedin: 'https://www.linkedin.com/in/myriam-hamam/',
 
   stats: {
-    projects:       8,
-    certifications: 7,
-    technologies:   20,
+    projects:       5,
+    certifications: 8,
+    technologies:   25,
     repositories:   15,
   },
 };
 
 // ──────────────────────────────────────────────────────────────
 // SKILL CATEGORIES
+// tier replaces the old percentages: it says how much I have used it.
 // ──────────────────────────────────────────────────────────────
-export const skillCategories = [
-  {
-    id: 'frontend',
-    label: 'Frontend',
-    color: 'from-blue-500 to-cyan-400',
-    skills: [
-      { name: 'React.js',      level: 88 },
-      { name: 'TypeScript',    level: 82 },
-      { name: 'JavaScript',    level: 90 },
-      { name: 'Tailwind CSS',  level: 85 },
-      { name: 'HTML5 / CSS3',  level: 92 },
-      { name: 'Framer Motion', level: 70 },
-    ],
-  },
+export type Tier = 'Experienced' | 'Working knowledge' | 'Familiar';
+
+export const tierWidth: Record<Tier, number> = {
+  Experienced: 90,
+  'Working knowledge': 65,
+  Familiar: 40,
+};
+
+export const skillCategories: { id: string; label: string; color: string; skills: { name: string; tier: Tier }[] }[] = [
   {
     id: 'backend',
     label: 'Backend',
     color: 'from-emerald-500 to-teal-400',
     skills: [
-      { name: 'Node.js',    level: 80 },
-      { name: 'Express.js', level: 78 },
-      { name: 'Python',     level: 75 },
-      { name: 'Java',       level: 72 },
-      { name: 'REST APIs',  level: 85 },
-      { name: 'MongoDB',    level: 74 },
+      { name: 'C# / ASP.NET Core',   tier: 'Experienced' },
+      { name: 'Entity Framework Core', tier: 'Experienced' },
+      { name: 'Java (OOP)',          tier: 'Experienced' },
+      { name: 'Python',              tier: 'Experienced' },
+      { name: 'PHP',                 tier: 'Experienced' },
+      { name: 'REST API design',     tier: 'Experienced' },
+      { name: 'JWT auth & roles',    tier: 'Experienced' },
+      { name: 'Odoo (Python / XML)', tier: 'Experienced' },
+      { name: 'Node.js / Express',   tier: 'Working knowledge' },
+      { name: 'Spring Boot',         tier: 'Working knowledge' },
+      { name: 'FastAPI',             tier: 'Familiar' },
+    ],
+  },
+  {
+    id: 'data',
+    label: 'Databases',
+    color: 'from-blue-500 to-cyan-400',
+    skills: [
+      { name: 'PostgreSQL',            tier: 'Experienced' },
+      { name: 'MySQL',                 tier: 'Experienced' },
+      { name: 'SQL & relational modelling', tier: 'Experienced' },
+      { name: 'SQL Server',            tier: 'Working knowledge' },
+      { name: 'MongoDB',               tier: 'Working knowledge' },
+      { name: 'Supabase',              tier: 'Familiar' },
+    ],
+  },
+  {
+    id: 'testing',
+    label: 'Testing & Quality',
+    color: 'from-violet-500 to-purple-400',
+    skills: [
+      { name: 'JUnit',                 tier: 'Experienced' },
+      { name: 'xUnit',                 tier: 'Experienced' },
+      { name: 'Integration testing (Testcontainers)', tier: 'Experienced' },
+      { name: 'pytest',                tier: 'Experienced' },
+      { name: 'Selenium WebDriver',    tier: 'Working knowledge' },
+      { name: 'Postman / API testing', tier: 'Working knowledge' },
+      { name: 'Test case design',      tier: 'Working knowledge' },
+      { name: 'Defect reporting',      tier: 'Working knowledge' },
+    ],
+  },
+  {
+    id: 'devops',
+    label: 'Cloud & DevOps',
+    color: 'from-orange-500 to-amber-400',
+    skills: [
+      { name: 'Git / GitHub',          tier: 'Experienced' },
+      { name: 'GitHub Actions CI',     tier: 'Experienced' },
+      { name: 'Docker / Compose',      tier: 'Experienced' },
+      { name: 'Linux',                 tier: 'Working knowledge' },
+      { name: 'Rootless Docker sandboxing', tier: 'Familiar' },
+      { name: 'AWS (EC2, S3, VPC, RDS, IAM)', tier: 'Familiar' },
+      { name: 'Google Cloud',          tier: 'Familiar' },
     ],
   },
   {
     id: 'ai',
-    label: 'AI & Data',
+    label: 'AI & Automation',
     color: 'from-pink-500 to-rose-400',
     skills: [
-      { name: 'Python ML',     level: 70 },
-      { name: 'OpenCV',        level: 65 },
-      { name: 'MediaPipe',     level: 60 },
-      { name: 'Power BI',      level: 75 },
-      { name: 'LangGraph',     level: 60 },
-      { name: 'Deep Learning', level: 62 },
+      { name: 'Gemini API',            tier: 'Working knowledge' },
+      { name: 'Google Sheets API',     tier: 'Working knowledge' },
+      { name: 'OpenCV / MediaPipe',    tier: 'Working knowledge' },
+      { name: 'LangGraph',             tier: 'Familiar' },
+      { name: 'Multi-agent orchestration', tier: 'Familiar' },
+      { name: 'Local LLMs (Ollama)',   tier: 'Familiar' },
+      { name: 'MCP',                   tier: 'Familiar' },
     ],
   },
   {
-    id: 'tools',
-    label: 'Tools & DevOps',
-    color: 'from-violet-500 to-purple-400',
+    id: 'frontend',
+    label: 'Frontend',
+    color: 'from-cyan-500 to-blue-400',
     skills: [
-      { name: 'Git / GitHub', level: 88 },
-      { name: 'Docker',       level: 60 },
-      { name: 'Vite',         level: 80 },
-      { name: 'VS Code',      level: 92 },
-      { name: 'Postman',      level: 82 },
-      { name: 'Figma',        level: 65 },
+      { name: 'JavaScript',            tier: 'Working knowledge' },
+      { name: 'TypeScript',            tier: 'Working knowledge' },
+      { name: 'React',                 tier: 'Working knowledge' },
+      { name: 'HTML5 / CSS3',          tier: 'Working knowledge' },
+      { name: 'Tailwind CSS',          tier: 'Working knowledge' },
+      { name: 'Flutter / Dart',        tier: 'Familiar' },
     ],
   },
   {
-    id: 'networking',
-    label: 'Networking',
-    color: 'from-orange-500 to-amber-400',
+    id: 'practice',
+    label: 'Engineering Practice',
+    color: 'from-teal-500 to-emerald-400',
     skills: [
-      { name: 'Cisco Packet Tracer', level: 78 },
-      { name: 'TCP/IP',              level: 82 },
-      { name: 'OSPF / EIGRP',        level: 70 },
-      { name: 'VLANs / STP',         level: 72 },
-      { name: 'Network Security',     level: 65 },
-      { name: 'Wireshark',            level: 60 },
+      { name: 'OOP & SOLID',           tier: 'Experienced' },
+      { name: 'Layered / clean architecture', tier: 'Experienced' },
+      { name: 'GoF design patterns',   tier: 'Working knowledge' },
+      { name: 'UML & system modelling', tier: 'Working knowledge' },
+      { name: 'Agile / Scrum',         tier: 'Working knowledge' },
+      { name: 'Technical documentation', tier: 'Working knowledge' },
     ],
-  },
-];
-
-// ──────────────────────────────────────────────────────────────
-// SOFT SKILLS
-// ──────────────────────────────────────────────────────────────
-export const softSkills = [
-  { name: 'Problem Solving',     icon: 'Brain',         color: 'from-blue-500 to-cyan-400' },
-  { name: 'Communication',       icon: 'MessageSquare', color: 'from-emerald-500 to-teal-400' },
-  { name: 'Teamwork',            icon: 'Users',         color: 'from-violet-500 to-purple-400' },
-  { name: 'Fast Learner',        icon: 'Zap',           color: 'from-yellow-500 to-orange-400' },
-  { name: 'Attention to Detail', icon: 'Star',          color: 'from-pink-500 to-rose-400' },
-  { name: 'Adaptability',        icon: 'RefreshCw',     color: 'from-cyan-500 to-blue-400' },
-  { name: 'Goal-Oriented',       icon: 'Target',        color: 'from-orange-500 to-amber-400' },
-  { name: 'Time Management',     icon: 'Clock',         color: 'from-teal-500 to-emerald-400' },
-];
-
-// ──────────────────────────────────────────────────────────────
-// CURRENTLY EXPLORING
-// ──────────────────────────────────────────────────────────────
-export const currentlyExploring = [
-  {
-    title: 'Agentic AI Systems',
-    desc:  'Building multi-agent pipelines with LangGraph and LangChain for autonomous task execution.',
-    icon:  'Bot',
-  },
-  {
-    title: 'Cloud & DevOps',
-    desc:  'Learning Docker, CI/CD pipelines, and cloud deployment on AWS and Vercel.',
-    icon:  'Cloud',
-  },
-  {
-    title: 'System Design',
-    desc:  'Studying scalable distributed systems, microservices architecture, and database sharding.',
-    icon:  'Server',
-  },
-  {
-    title: 'Advanced Networking',
-    desc:  'Deep-diving into BGP, MPLS, and enterprise network security configurations.',
-    icon:  'Shield',
-  },
-  {
-    title: 'GraphQL & tRPC',
-    desc:  'Exploring type-safe API layers for modern full-stack TypeScript applications.',
-    icon:  'GitBranch',
-  },
-  {
-    title: 'Embedded AI',
-    desc:  'Running lightweight ML models on edge devices using TensorFlow Lite and ONNX.',
-    icon:  'Cpu',
   },
 ];
 
@@ -165,84 +157,84 @@ export const currentlyExploring = [
 // ──────────────────────────────────────────────────────────────
 export const services = [
   {
-    title: 'Full-Stack Web Development',
-    desc:  'End-to-end web applications using React, Node.js, Express, and MongoDB — scalable and production-ready.',
-    icon:  'Globe',
-    color: 'from-blue-500 to-cyan-400',
+    title: 'Business Workflow Automation',
+    desc:  'An automation that replies to new enquiries right away, logs every request in one place and follows up with people who did not book.',
+    problem: 'Enquiries arrive by form, email or WhatsApp and get copied into a sheet by hand. Some get missed.',
+    example: 'A clinic form that sends an instant confirmation, adds the request to Google Sheets and flags anyone without a booking after 48 hours.',
+    icon:  'Zap',
+    color: 'from-yellow-500 to-orange-400',
   },
   {
-    title: 'Backend & API Development',
-    desc:  'RESTful APIs, database design, authentication, and server-side logic with Node.js and Python.',
+    title: 'AI-Powered Integrations',
+    desc:  'AI that classifies and drafts, with checks on every response, a safe fallback when the model fails, and a person approving what goes out.',
+    problem: 'You want AI to sort or answer messages without it sending wrong answers to customers.',
+    example: 'Support emails tagged as question, complaint or order, details extracted, and a reply draft waiting for review.',
+    icon:  'Cpu',
+    color: 'from-pink-500 to-rose-400',
+  },
+  {
+    title: 'REST API Development',
+    desc:  'Layered APIs with authentication, validation, consistent errors, documentation and automated tests (ASP.NET Core, Spring Boot, Node.js).',
+    problem: 'Your app or partner needs a backend that is secure, documented and does not break with every change.',
+    example: 'An inventory API with JWT login, roles, Swagger docs and integration tests against real PostgreSQL.',
     icon:  'Server',
     color: 'from-emerald-500 to-teal-400',
   },
   {
-    title: 'Mobile App Development',
-    desc:  'Cross-platform Android apps using Kotlin and Java with modern Material Design principles.',
-    icon:  'Smartphone',
+    title: 'API Integration Between Tools',
+    desc:  'Connections that move data between your CRM, spreadsheets, payment tools and email automatically, with logging.',
+    problem: 'Your tools do not talk to each other, so data gets typed twice.',
+    example: 'New web-shop orders added to a sheet, the customer emailed, and failed syncs retried and reported.',
+    icon:  'Network',
+    color: 'from-blue-500 to-cyan-400',
+  },
+  {
+    title: 'Database Design',
+    desc:  'Relational schemas with proper keys and constraints, migrations, and the queries your reports actually need.',
+    problem: 'Data lives in several spreadsheets, totals do not match, and reports take hours.',
+    example: 'Products, suppliers and stock movements modelled so current stock is a query, not a number someone updates.',
+    icon:  'Database',
     color: 'from-violet-500 to-purple-400',
   },
   {
-    title: 'UI / UX Design',
-    desc:  'Clean, responsive, and accessible user interfaces designed with Tailwind CSS and Figma.',
-    icon:  'Palette',
-    color: 'from-pink-500 to-rose-400',
-  },
-  {
-    title: 'Network Design & Analysis',
-    desc:  'Enterprise network topologies, VLAN segmentation, and routing protocol configuration with Cisco tools.',
-    icon:  'Network',
-    color: 'from-orange-500 to-amber-400',
-  },
-  {
-    title: 'Data Analytics & BI',
-    desc:  'Interactive Power BI dashboards, KPI tracking, and data-driven insights for business decisions.',
-    icon:  'BarChart3',
-    color: 'from-yellow-500 to-orange-400',
-  },
-  {
-    title: 'AI & ML Solutions',
-    desc:  'Computer vision, deep learning models, and intelligent agent systems using Python and LangGraph.',
-    icon:  'Cpu',
+    title: 'Fixes & Improvements',
+    desc:  'Bug fixes and new features in existing PHP, Python, JavaScript, Java or C# projects, with a test where it makes sense.',
+    problem: 'An existing site or app has bugs, slow pages or a feature that never got finished.',
+    example: 'Moving raw SQL to prepared statements and adding output escaping to close injection and XSS holes.',
+    icon:  'Wrench',
     color: 'from-cyan-500 to-blue-400',
-  },
-  {
-    title: 'Tutoring & Mentoring',
-    desc:  'Teaching Data Structures, OOP, Networking, and Software Engineering to university students.',
-    icon:  'Code2',
-    color: 'from-teal-500 to-emerald-400',
   },
 ];
 
 // ──────────────────────────────────────────────────────────────
 // CERTIFICATIONS
-// Certificate images live in /public/images/certificates/
-// Real credential IDs extracted from the actual certificate files.
 // ──────────────────────────────────────────────────────────────
 export const certifications = [
   {
     id: 1,
-    title:       'Neural Networks and Deep Learning',
+    title:       'AI Fundamentals: Foundations for Understanding AI',
     issuer:      'IBM SkillsBuild',
     issuerBrand: 'IBM',
-    date:        'Mar 2025',
+    date:        '03 May 2026',
     category:    'IBM SkillsBuild',
-    credential:  null,
-    image:       null,
+    credential:  null as string | null,
+    verify:      'https://www.credly.com/go/jJ394jab' as string | null,
+    image:       '/images/certificates/AI-Fuandamentals.png' as string | null,
     color:       'from-blue-600 to-blue-400',
-    skills:      ['Neural Networks', 'Deep Learning', 'Backpropagation', 'TensorFlow', 'Python'],
+    skills:      ['AI Concepts', 'Machine Learning', 'Deep Learning', 'AI Ethics'],
   },
   {
     id: 2,
-    title:       'Software Development Fundamentals',
+    title:       'Software Development Using IBM Granite',
     issuer:      'IBM SkillsBuild',
     issuerBrand: 'IBM',
-    date:        'Feb 2025',
+    date:        '11 May 2026',
     category:    'IBM SkillsBuild',
-    credential:  null,
-    image:       null,
-    color:       'from-indigo-600 to-indigo-400',
-    skills:      ['Software Development', 'SDLC', 'Agile', 'Version Control', 'Git'],
+    credential:  'PLAN-0434949A76FD',
+    verify:      null,
+    image:       '/images/certificates/granite-ai-software-dev.png',
+    color:       'from-teal-600 to-teal-400',
+    skills:      ['IBM Granite', 'AI-Assisted Coding', 'Code Generation'],
   },
   {
     id: 3,
@@ -252,9 +244,10 @@ export const certifications = [
     date:        '16 May 2026',
     category:    'IBM SkillsBuild',
     credential:  'PLAN-B2DE5C927EEC',
+    verify:      null,
     image:       '/images/certificates/project-management-fundamentals.png',
     color:       'from-purple-600 to-purple-400',
-    skills:      ['Project Management', 'Agile', 'Scrum', 'Risk Management', 'Stakeholder Communication'],
+    skills:      ['Project Management', 'Agile', 'Scrum', 'Risk Management'],
   },
   {
     id: 4,
@@ -264,161 +257,176 @@ export const certifications = [
     date:        '04 Jun 2026',
     category:    'IBM SkillsBuild',
     credential:  'PLAN-5CB0A3E2A678',
+    verify:      null,
     image:       '/images/certificates/interview-essentials.png',
     color:       'from-cyan-600 to-cyan-400',
-    skills:      ['Technical Interviews', 'Problem Solving', 'Communication', 'Data Structures'],
+    skills:      ['Technical Interviews', 'Communication'],
   },
   {
     id: 5,
-    title:       'Build with AI — Masr Edition',
-    issuer:      'Google for Developers',
+    title:       'Build with AI — Masr Edition (attendance)',
+    issuer:      'Google for Developers & ITI',
     issuerBrand: 'Google',
-    date:        'Nov 2024',
+    date:        '2026',
     category:    'Google & AI',
     credential:  null,
+    verify:      null,
     image:       '/images/certificates/build-with-ai-masr.png',
     color:       'from-green-500 to-emerald-400',
-    skills:      ['Generative AI', 'Google AI Tools', 'Prompt Engineering', 'AI Applications'],
+    skills:      ['Generative AI', 'Gemini', 'Google Cloud'],
   },
   {
     id: 6,
-    title:       'Software Development Using IBM Granite',
-    issuer:      'IBM SkillsBuild',
-    issuerBrand: 'IBM',
-    date:        '11 May 2026',
-    category:    'IBM SkillsBuild',
-    credential:  'PLAN-0434949A76FD',
-    image:       '/images/certificates/granite-ai-software-dev.png',
-    color:       'from-teal-600 to-teal-400',
-    skills:      ['IBM Granite', 'AI-Assisted Coding', 'Code Generation', 'LLM Integration'],
+    title:       'Building Multi-Agent Systems with LangGraph, EDA and GenAI on Google Cloud',
+    issuer:      'Google Developer Experts',
+    issuerBrand: 'Google',
+    date:        'May 2026',
+    category:    'Google & AI',
+    credential:  null,
+    verify:      null,
+    image:       null,
+    color:       'from-yellow-500 to-amber-400',
+    skills:      ['LangGraph', 'Multi-Agent AI', 'Event-Driven Architecture', 'Google Cloud'],
   },
   {
     id: 7,
-    title:       'Building Multi-Agent Systems with LangGraph',
-    issuer:      'Google Cloud',
-    issuerBrand: 'Google',
-    date:        'Sep 2024',
-    category:    'Google & AI',
+    title:       'AWS Academy Cloud Architecting',
+    issuer:      'AWS Academy',
+    issuerBrand: 'AWS',
+    date:        'Completed',
+    category:    'Professional Programs',
     credential:  null,
+    verify:      null,
     image:       null,
-    color:       'from-yellow-500 to-amber-400',
-    skills:      ['LangGraph', 'Multi-Agent AI', 'LangChain', 'Google Cloud', 'Agentic Systems'],
+    color:       'from-orange-500 to-amber-400',
+    skills:      ['EC2', 'S3', 'VPC', 'RDS', 'IAM', 'High Availability'],
+  },
+  {
+    id: 8,
+    title:       'Introduction to Networks (CCNA 1)',
+    issuer:      'Cisco Networking Academy & MIU',
+    issuerBrand: 'Cisco',
+    date:        'Spring 2026',
+    category:    'Professional Programs',
+    credential:  null,
+    verify:      null,
+    image:       null,
+    color:       'from-sky-600 to-blue-400',
+    skills:      ['Routing', 'Switching', 'Protocols', 'Network Security'],
   },
 ];
 
 // ──────────────────────────────────────────────────────────────
 // PROJECTS
-// No actual project screenshots exist in the repo.
-// image: null → components will render a styled placeholder.
-// Add real screenshots to /public/images/projects/<name>/ when ready.
 // ──────────────────────────────────────────────────────────────
-export const projects = [
+export type Project = {
+  id: number;
+  title: string;
+  desc: string;
+  longDesc: string;
+  category: string[];
+  tech: string[];
+  image: string | null;
+  images?: { src: string; caption: string }[];
+  github: string | null;
+  live: string | null;
+  note?: string;
+  featured: boolean;
+  achievements: string[];
+};
+
+export const projects: Project[] = [
   {
     id:       1,
-    title:    'Aura Luxury E-Commerce',
-    desc:     'A premium luxury e-commerce platform with advanced product browsing, cart management, and secure checkout.',
-    longDesc: 'A fully responsive, production-grade luxury e-commerce platform featuring dynamic product catalog, real-time cart management, wishlist, authentication, and a polished UI/UX designed for high-end brands.',
-    category: ['Full Stack', 'Web Development'],
-    tech:     ['React.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'MongoDB', 'Express.js'],
+    title:    'Inventory Management API',
+    desc:     'REST API for products, suppliers and stock movements where current stock is always calculated from an audit ledger.',
+    longDesc: 'Solo project. Stored stock counts drift from reality and concurrent requests can push stock below zero. This API records every movement (In, Out, Adjust) in an immutable ledger, calculates stock as SUM(Delta), and refuses negative stock even under concurrency. Layered architecture: Api → Application → Domain ← Infrastructure.',
+    category: ['Backend', 'Testing'],
+    tech:     ['C#', '.NET 8', 'ASP.NET Core', 'EF Core', 'PostgreSQL', 'xUnit', 'Testcontainers', 'Docker', 'GitHub Actions'],
     image:    null,
-    github:   'https://github.com/myriam-hamam/aura-luxury-ecommercee',
-    live:     'https://aura-luxury-ecommercee.vercel.app',
+    github:   'https://github.com/myriam-hamam/inventory-api',
+    live:     null,
     featured: true,
     achievements: [
-      'Deployed to Vercel with CI/CD pipeline',
-      'Responsive design across all device sizes',
-      'Integrated secure checkout flow',
-      'Built reusable component library',
+      'Negative stock rejected with 409 Conflict, also under concurrent requests',
+      'JWT auth with rotating refresh tokens, reuse detection and role-based access',
+      '80 unit and integration tests; integration tests run against real PostgreSQL',
+      'FluentValidation, ProblemDetails errors, Serilog logging, Swagger docs, CI on every push',
     ],
   },
   {
     id:       2,
-    title:    'TripLink — Travel Booking App',
-    desc:     'A multi-service travel booking application supporting flight, hotel, and activity reservations.',
-    longDesc: 'TripLink is a full-stack travel booking platform enabling users to search, compare, and book flights, hotels, and activities. Features include user authentication, booking history, and interactive maps.',
-    category: ['Full Stack', 'Web Development'],
-    tech:     ['React.js', 'JavaScript', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs'],
-    image:    null,
-    github:   'https://github.com/myriam-hamam/TripLink',
+    title:    'Customer Message Triage',
+    desc:     'Python tool that classifies customer emails, extracts the details and drafts a reply that a person approves before anything is sent.',
+    longDesc: 'Solo project, built as a demo of the automation I offer to small businesses. Pipeline: ingest → classify → extract → draft → human review → log. Uses the Gemini API with rule-based fallbacks and validates every AI response. Repository is private; a code walkthrough is available on request.',
+    category: ['AI & Automation', 'Backend'],
+    tech:     ['Python', 'Gemini API', 'LangGraph', 'Google Sheets API', 'Streamlit'],
+    image:    '/images/projects/triage-booking.jpg',
+    images: [
+      { src: '/images/projects/triage-booking.jpg', caption: 'Booking request: details extracted, reply drafted and approved' },
+      { src: '/images/projects/triage-german.jpg', caption: 'German home-visit request with a route-planning hint' },
+      { src: '/images/projects/triage-complaint.jpg', caption: 'Complaint flagged as urgent and escalated to a person' },
+    ],
+    github:   null,
     live:     null,
+    note:     'Private repo',
     featured: true,
     achievements: [
-      'Multi-service booking engine (flights, hotels, activities)',
-      'User authentication and profile management',
-      'Real-time availability checking',
-      'Booking history and management dashboard',
+      'English, German and Spanish messages with per-language templates',
+      'Every AI answer validated; safe rule-based fallback on errors or bad output',
+      'Nothing is sent automatically: each draft is approved, edited or rejected',
+      'Test suite covers the cases where the AI fails',
     ],
   },
   {
     id:       3,
-    title:    'BI Analytics Dashboard',
-    desc:     'Interactive business intelligence dashboard with Power BI visualizations, KPIs, and actionable insights.',
-    longDesc: 'A comprehensive BI solution combining Python data processing with Power BI dashboards to deliver real-time KPIs, trend analysis, and business performance metrics for decision-makers.',
-    category: ['Data Analytics'],
-    tech:     ['Power BI', 'Python', 'Pandas', 'SQL', 'DAX', 'Data Modeling'],
+    title:    'Recruitment System',
+    desc:     'Java recruitment system where candidates and recruiters register, log in, search and filter users, with data saved between runs.',
+    longDesc: 'Solo project. Built around object-oriented design: an abstract User class with Candidate and Recruiter, a Factory for validated creation, a Singleton store and a separate login service. Passwords are stored as hashes.',
+    category: ['Backend', 'Testing'],
+    tech:     ['Java 21', 'Maven', 'JUnit', 'GitHub Actions'],
     image:    null,
-    github:   'https://github.com/myriam-hamam/BI-Project',
+    github:   'https://github.com/myriam-hamam/RecruitmentSystem',
     live:     null,
-    featured: true,
+    featured: false,
     achievements: [
-      'Interactive KPI dashboards with drill-down capability',
-      'Python-based ETL pipeline for data transformation',
-      'Advanced DAX measures for complex calculations',
-      'Automated report generation and distribution',
+      'Factory, Singleton and service layer',
+      'Hashed passwords and input validation',
+      'JUnit tests run with Maven on GitHub Actions',
     ],
   },
   {
     id:       4,
-    title:    'Java Recruitment System',
-    desc:     'Object-oriented recruitment management system built in Java with full SDLC documentation.',
-    longDesc: 'A comprehensive recruitment management system implementing OOP principles in Java with complete software engineering documentation including SRS, use-case diagrams, ERD, and class diagrams.',
-    category: ['Java', 'Software Engineering'],
-    tech:     ['Java', 'OOP', 'Design Patterns', 'UML', 'SQL'],
+    title:    'TripLink — Travel Booking',
+    desc:     'Multi-page travel booking site: sign-up and login, then adding and browsing flights and hotel stays.',
+    longDesc: 'Solo project. Server-rendered PHP app with a MySQL schema for users, flights and hotels, built with basic web security in mind.',
+    category: ['Backend', 'Web'],
+    tech:     ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
     image:    null,
-    github:   'https://github.com/myriam-hamam/Java-Recruitment-System',
+    github:   'https://github.com/myriam-hamam/TripLink',
     live:     null,
     featured: false,
     achievements: [
-      'Full OOP implementation with SOLID principles',
-      'Complete SRS and system design documentation',
-      'UML diagrams: class, sequence, use-case',
-      'Relational database with normalized schema',
+      'password_hash / password_verify and PHP sessions',
+      'Prepared statements against SQL injection, output escaping against XSS',
+      'Session ID regenerated on login against session fixation',
     ],
   },
   {
     id:       5,
-    title:    'Advanced Network Design',
-    desc:     'Enterprise-grade network topology design with multi-area OSPF, VLANs, and security policies.',
-    longDesc: 'A complex enterprise network design project implementing multi-area OSPF routing, VLAN segmentation, spanning tree protocol, NAT, and ACL security policies using Cisco Packet Tracer.',
-    category: ['Networking'],
-    tech:     ['Cisco Packet Tracer', 'OSPF', 'VLANs', 'STP', 'NAT', 'ACLs'],
+    title:    'Blink-to-Click',
+    desc:     'Hands-free mouse control for people with limited hand mobility: a webcam tracks the eyes and a deliberate blink becomes a click.',
+    longDesc: 'Solo project. MediaPipe Face Mesh finds the eye landmarks and the Eye Aspect Ratio detects a blink over several frames. Three prototypes: a desktop app that clicks the real mouse with spoken feedback, a browser app with voice commands (Flask + Web Speech API), and a Flutter UI.',
+    category: ['AI & Automation'],
+    tech:     ['Python', 'OpenCV', 'MediaPipe', 'Flask', 'JavaScript', 'Flutter'],
     image:    null,
-    github:   'https://github.com/myriam-hamam/Advanced-Network-Design',
+    github:   'https://github.com/myriam-hamam/Blink-to-Click',
     live:     null,
     featured: false,
     achievements: [
-      'Multi-area OSPF routing configuration',
-      'VLAN segmentation for department isolation',
-      'Redundancy with STP and HSRP',
-      'Security hardening with ACLs and port security',
-    ],
-  },
-  {
-    id:       6,
-    title:    'Software Project Management',
-    desc:     'Full SDLC documentation package using Agile/Scrum methodology for a real-world software project.',
-    longDesc: 'Comprehensive software project management documentation covering requirements engineering, sprint planning, risk management, and stakeholder communication following Agile best practices.',
-    category: ['Software Engineering'],
-    tech:     ['Agile', 'Scrum', 'Jira', 'UML', 'Risk Management'],
-    image:    null,
-    github:   'https://github.com/myriam-hamam/Software-Project-management',
-    live:     null,
-    featured: false,
-    achievements: [
-      'Complete Agile project plan with sprints',
-      'Risk register and mitigation strategies',
-      'Stakeholder communication matrix',
-      'Full SRS and test plan documentation',
+      'Eye Aspect Ratio blink detection with frame thresholds',
+      'Real mouse clicks and text-to-speech feedback on desktop',
+      'OpenCV fallback version with dwell-to-select buttons',
     ],
   },
 ];
@@ -429,218 +437,116 @@ export const projects = [
 export const experiences = [
   {
     id:     1,
-    role:   'Google Build with AI — Masr Edition Participant',
-    org:    'Google for Developers',
-    type:   'Program',
-    period: 'Nov 2024',
-    icon:   'Cpu',
-    color:  'from-green-500 to-emerald-400',
-    desc:   "Selected as one of 5,000+ developers to participate in Google's AI innovation program in Egypt. Explored Generative AI tools and built AI-powered applications.",
-    skills: ['Generative AI', 'Google AI', 'Prompt Engineering', 'AI Applications'],
+    role:   'Odoo Developer Intern',
+    org:    'Centione',
+    type:   'Internship',
+    period: 'Jul – Aug 2026',
+    icon:   'Code2',
+    color:  'from-blue-500 to-cyan-400',
+    desc:   'Customized ERP modules with Python, the Odoo framework and XML to fit business workflows. Worked on backend logic, PostgreSQL operations and Linux environment setup.',
+    skills: ['Python', 'Odoo', 'XML', 'PostgreSQL', 'Linux'],
   },
   {
     id:     2,
-    role:   'Freelance Full-Stack Developer',
-    org:    'Self-Employed',
-    type:   'Freelance',
-    period: '2024 – Present',
-    icon:   'Code2',
-    color:  'from-blue-500 to-cyan-400',
-    desc:   'Building web applications and e-commerce platforms for clients. Delivered Aura Luxury E-Commerce and TripLink as major freelance projects.',
-    skills: ['React.js', 'Node.js', 'TypeScript', 'MongoDB', 'Tailwind CSS'],
+    role:   'Summer Intern — Generative AI Track',
+    org:    'CIB (Commercial International Bank)',
+    type:   'Internship Program',
+    period: 'Summer 2026',
+    icon:   'Cpu',
+    color:  'from-green-500 to-emerald-400',
+    desc:   'Structured training in generative AI, AI/ML, cloud computing, cybersecurity and big data. Certificate awarded.',
+    skills: ['Generative AI', 'AI/ML', 'Cloud', 'Cybersecurity'],
   },
-  
+  {
+    id:     3,
+    role:   'Math Lab Co-Assistant',
+    org:    'Misr International University',
+    type:   'University Role',
+    period: '2025 – Present',
+    icon:   'Users',
+    color:  'from-violet-500 to-purple-400',
+    desc:   'Support students in lab sessions and help them work through problems.',
+    skills: ['Teaching', 'Communication', 'Problem Solving'],
+  },
   {
     id:     4,
-    role:   'B.Sc. Computer Science Student',
-    org:    'Misr International University (MIU)',
-    type:   'Education',
-    period: '2023 – 2027',
-    icon:   'GraduationCap',
-    color:  'from-emerald-500 to-teal-400',
-    desc:   'Fourth-year student majoring in Software Engineering and minoring in Software Development. Consistently building practical projects alongside coursework.',
-    skills: ['Software Engineering', 'Computer Science', 'Algorithms', 'System Design'],
+    role:   'Project Manager (student role)',
+    org:    'Misr International University',
+    type:   'University Role',
+    period: 'Sep 2024 – Jun 2025',
+    icon:   'Briefcase',
+    color:  'from-orange-500 to-amber-400',
+    desc:   'Planned and coordinated team software projects: scope, system analysis, documentation, testing and reporting.',
+    skills: ['Planning', 'Agile', 'Documentation', 'Testing'],
   },
 ];
 
 // ──────────────────────────────────────────────────────────────
-// ACHIEVEMENTS
+// EDUCATION — courses taken at MIU and what they covered
 // ──────────────────────────────────────────────────────────────
-export const achievements = [
+export const coursework = [
+  'Software Engineering Principles',
+  'Software Design',
+  'Software Architecture',
+  'System Analysis & Design',
+  'Software Validation & Testing',
+  'Software Quality Assurance',
+  'Software Project Management',
+  'New Methods of Software',
+  'Data Structures & Algorithms',
+  'Operating Systems',
+  'Computer Networks',
+  'Database Systems',
+  'Artificial Intelligence',
+  'Business Intelligence',
+];
+
+export const courseTopics = [
   {
-    title: 'Google AI Program — 5,000+ Developers',
-    desc:  "Selected among 5,000+ developers for Google Build with AI Masr Edition, Egypt's largest AI developer program.",
-    year:  '2024',
-    icon:  'Award',
-    color: 'from-green-500 to-emerald-400',
-  },
-  {
-    title: 'Aura E-Commerce — Live on Vercel',
-    desc:  'Successfully deployed a production-grade luxury e-commerce platform used by real users, achieving top performance scores.',
-    year:  '2025',
-    icon:  'Rocket',
-    color: 'from-blue-500 to-cyan-400',
-  },
-  {
-    title: '7+ Professional Certifications',
-    desc:  'Earned certifications from IBM SkillsBuild and Google covering AI, Deep Learning, Software Engineering, and Cloud.',
-    year:  '2024–2026',
-    icon:  'Shield',
-    color: 'from-yellow-500 to-orange-400',
-  },
-  {
-    title: 'Multi-Domain Portfolio',
-    desc:  'Built 8+ projects spanning Full Stack, AI, Data Analytics, Networking, and Mobile — showcasing breadth across disciplines.',
-    year:  '2023–2026',
-    icon:  'Code2',
+    course: 'Software Validation & Testing',
     color: 'from-violet-500 to-purple-400',
+    groups: [
+      { name: 'Test levels', items: ['Unit', 'Integration', 'System', 'Acceptance (UAT)'] },
+      { name: 'Black-box', items: ['Equivalence partitioning', 'Boundary value analysis', 'Decision tables', 'State transition', 'Use-case testing'] },
+      { name: 'White-box', items: ['Statement coverage', 'Branch / decision coverage', 'Path coverage'] },
+      { name: 'Test types', items: ['Functional', 'Regression', 'Smoke & sanity', 'API', 'UI automation', 'Performance, load & stress', 'Usability', 'Security'] },
+      { name: 'Tools', items: ['JUnit', 'Selenium WebDriver', 'xUnit', 'pytest', 'Postman'] },
+      { name: 'Other', items: ['Exploratory testing', 'Error guessing', 'Static testing: reviews & inspections'] },
+    ],
   },
   {
-    title: 'Advanced Network Design',
-    desc:  'Designed and implemented a complex enterprise network with OSPF, VLANs, STP, and security policies from scratch.',
-    year:  '2024',
-    icon:  'Star',
-    color: 'from-orange-500 to-amber-400',
+    course: 'Software Quality Assurance',
+    color: 'from-blue-500 to-cyan-400',
+    groups: [
+      {
+        name: 'Topics',
+        items: [
+          'Verification vs. validation',
+          'Test planning & strategy',
+          'Test case design & traceability',
+          'Defect life cycle & reporting',
+          'Quality attributes & metrics',
+          'Process quality & improvement',
+          'Test automation in CI',
+        ],
+      },
+    ],
   },
   {
-    title: 'Peer Tutoring Excellence',
-    desc:  'Consistently tutoring students in DS&A, Networking, and OOP, helping improve pass rates in core CS subjects.',
-    year:  '2023–Present',
-    icon:  'Award',
-    color: 'from-pink-500 to-rose-400',
-  },
-];
-
-// ──────────────────────────────────────────────────────────────
-// CODING PROFILES
-// ──────────────────────────────────────────────────────────────
-export const codingProfiles = [
-  {
-    name:       'LeetCode',
-    username:   'myriam-hamam',
-    logo:       'LC',
-    url:        'https://leetcode.com/myriam-hamam',
-    color:      'from-yellow-500 to-orange-500',
-    badge:      'Beginner',
-    badgeColor: 'from-yellow-600 to-orange-600',
-    desc:       'Practicing algorithmic problem solving and data structures.',
-    note:       'Building problem-solving fundamentals',
-    stats:      [{ value: '20+', label: 'Solved' }, { value: 'Easy', label: 'Level' }],
-  },
-  {
-    name:       'HackerRank',
-    username:   'myriam-hamam',
-    logo:       'HR',
-    url:        'https://hackerrank.com/myriam-hamam',
-    color:      'from-green-500 to-emerald-500',
-    badge:      '3★ Java',
-    badgeColor: 'from-green-600 to-emerald-600',
-    desc:       'Completed Java and SQL certification challenges.',
-    note:       null,
-    stats:      [{ value: '3★', label: 'Java' }, { value: '2★', label: 'SQL' }],
-  },
-  {
-    name:       'GitHub',
-    username:   'myriam-hamam',
-    logo:       'GH',
-    url:        'https://github.com/myriam-hamam',
-    color:      'from-slate-500 to-slate-700',
-    badge:      'Active',
-    badgeColor: 'from-slate-600 to-slate-800',
-    desc:       'Open-source projects and portfolio repositories.',
-    note:       null,
-    stats:      [{ value: '15+', label: 'Repos' }, { value: '8+', label: 'Projects' }],
-  },
-  {
-    name:       'Kaggle',
-    username:   'myriamhamam',
-    logo:       'KG',
-    url:        'https://www.kaggle.com/myriamhamam',
-    color:      'from-cyan-500 to-blue-500',
-    badge:      'Novice',
-    badgeColor: 'from-cyan-600 to-blue-600',
-    desc:       'Exploring ML datasets and data science competitions.',
-    note:       'Starting data science journey',
-    stats:      [{ value: 'Novice', label: 'Rank' }, { value: '3+', label: 'Notebooks' }],
-  },
-];
-
-// ──────────────────────────────────────────────────────────────
-// BLOG POSTS
-// ──────────────────────────────────────────────────────────────
-export const blogPosts = [
-  {
-    id:       1,
-    title:    'Building a Luxury E-Commerce Platform with React & TypeScript',
-    excerpt:  'A deep dive into building Aura, a production-grade luxury e-commerce app — architecture decisions, state management patterns, and lessons learned.',
-    category: 'Full Stack',
-    tags:     ['React', 'TypeScript', 'E-Commerce', 'Tailwind CSS'],
-    date:     'May 2026',
-    readTime: '8 min read',
-    featured: true,
-    color:    'from-blue-500 to-cyan-400',
-  },
-  {
-    id:       2,
-    title:    'Getting Started with Multi-Agent AI Systems using LangGraph',
-    excerpt:  'Exploring how to build autonomous multi-agent pipelines using LangGraph and LangChain — concepts, architecture, and real-world use cases.',
-    category: 'AI & Machine Learning',
-    tags:     ['LangGraph', 'AI Agents', 'LangChain', 'Python'],
-    date:     'Apr 2026',
-    readTime: '10 min read',
-    featured: true,
-    color:    'from-pink-500 to-rose-400',
-  },
-  {
-    id:       3,
-    title:    'Enterprise Network Design: OSPF, VLANs, and Security from Scratch',
-    excerpt:  'How I designed a complex enterprise network topology using Cisco Packet Tracer — including multi-area OSPF, VLAN segmentation, and ACL security.',
-    category: 'Networking',
-    tags:     ['OSPF', 'VLANs', 'Cisco', 'Network Security'],
-    date:     'Mar 2026',
-    readTime: '7 min read',
-    featured: false,
-    color:    'from-orange-500 to-amber-400',
-  },
-  {
-    id:       4,
-    title:    'Power BI for Students: Building Your First BI Dashboard',
-    excerpt:  'A beginner-friendly walkthrough on creating interactive business intelligence dashboards with Power BI, DAX, and Python data preparation.',
-    category: 'Data Analytics',
-    tags:     ['Power BI', 'DAX', 'Data Analytics', 'Python'],
-    date:     'Feb 2026',
-    readTime: '6 min read',
-    featured: false,
-    color:    'from-yellow-500 to-orange-400',
-  },
-];
-
-// ──────────────────────────────────────────────────────────────
-// FAQ ITEMS
-// ──────────────────────────────────────────────────────────────
-export const faqItems = [
-  {
-    q: 'Are you available for freelance work or internships?',
-    a: 'Yes! I am actively looking for internships, freelance projects, and part-time opportunities — especially in full-stack development, backend engineering, and AI. Reach out via the Contact section.',
-  },
-  {
-    q: 'What technologies do you specialize in?',
-    a: 'My core stack is React.js, TypeScript, Node.js, Express.js, and MongoDB for full-stack. I also work with Python for AI/ML, Java for Android and backend systems, and Power BI for data analytics.',
-  },
-  {
-    q: 'Can you work remotely with international teams?',
-    a: 'Absolutely! I am comfortable working remotely with distributed teams and am experienced with async collaboration tools like GitHub, Jira, Slack, and Notion.',
-  },
-  {
-    q: 'What is your academic background?',
-    a: 'I am a 4th-year Computer Science student at Misr International University (MIU), majoring in Software Engineering and minoring in Software Development. Expected graduation: 2027.',
-  },
-  {
-    q: 'Do you offer tutoring services?',
-    a: 'Yes! I tutor university students in Data Structures & Algorithms, OOP, Computer Networks, Software Engineering, and Database Systems. Contact me to book a session.',
-  },
-  {
-    q: 'How quickly do you respond to messages?',
-    a: 'I typically respond within 24 hours on business days. For urgent inquiries, you can reach me directly at Myriamhmam20@gmail.com.',
+    course: 'Software Architecture & Design',
+    color: 'from-emerald-500 to-teal-400',
+    groups: [
+      {
+        name: 'Topics',
+        items: [
+          'Layered, client-server & MVC',
+          'Microservices & event-driven basics',
+          'Quality attributes & trade-offs',
+          'SOLID principles',
+          'GoF design patterns',
+          'UML: class, sequence, use-case, component, deployment',
+        ],
+      },
+    ],
   },
 ];

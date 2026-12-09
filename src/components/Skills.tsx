@@ -24,7 +24,7 @@ export default function Skills() {
             Skills & <span className="gradient-text">Technologies</span>
           </h2>
           <p className="section-subheading">
-            Each skill is marked by how much I have actually used it: Experienced (real projects), Working knowledge, or Familiar.
+            Each skill is marked by how much I have actually used it: Experienced (real projects) or Working knowledge. Unmarked skills come from coursework and training.
           </p>
         </motion.div>
 
@@ -77,7 +77,7 @@ export default function Skills() {
                 <div className="flex justify-between items-center mb-2">
                   <span className="text-slate-200 text-sm font-medium group-hover:text-white transition-colors">{skill.name}</span>
                   <span className={`text-xs font-mono font-semibold bg-gradient-to-r ${current.color} bg-clip-text text-transparent`}>
-                    {skill.tier}
+                    {skill.tier === 'Familiar' ? '' : skill.tier}
                   </span>
                 </div>
                 <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">

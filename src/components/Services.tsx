@@ -1,11 +1,11 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Server, Network, Code2, Cpu, Zap, Database, Wrench } from 'lucide-react';
+import { Server, Network, Code2, Cpu, Zap, Database, Wrench, Smartphone, ShieldCheck, Layers } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { services } from '../data';
 
 const iconMap: Record<string, LucideIcon> = {
-  Server, Network, Code2, Cpu, Zap, Database, Wrench,
+  Server, Network, Code2, Cpu, Zap, Database, Wrench, Smartphone, ShieldCheck, Layers,
 };
 
 export default function Services() {

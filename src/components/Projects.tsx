@@ -4,7 +4,7 @@ import { Github, ExternalLink, ChevronDown, ChevronUp, Star, Code2, Network, Cpu
 import type { LucideIcon } from 'lucide-react';
 import { projects } from '../data';
 
-const categories = ['All', 'Backend', 'AI & Automation', 'Testing', 'Web', 'Networking', 'Data & BI', 'Project Management'];
+const categories = ['All', 'Backend', 'Mobile', 'AI & Automation', 'Testing', 'Web', 'Networking', 'Data & BI', 'Project Management'];
 
 function ProjectPlaceholder({ category }: { category: string[] }) {
   const cat = category[0];
@@ -257,7 +257,7 @@ export default function Projects() {
                         </div>
                       </div>
 
-                      <p className="text-blue-400/80 text-[11px] font-mono mb-1.5">{project.solo ? 'Solo project' : 'University project'}</p>
+                      <p className="text-blue-400/80 text-[11px] font-mono mb-1.5">{project.team ?? (project.solo ? 'Solo project' : 'University project')}</p>
                       <p className="text-slate-500 text-xs mb-3 leading-relaxed">{project.desc}</p>
                       <ul className="space-y-1 mb-3">
                         {project.achievements.map((a, j) => (

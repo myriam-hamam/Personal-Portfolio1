@@ -257,7 +257,7 @@ export default function Projects() {
                         </div>
                       </div>
 
-                      <p className="text-blue-400/80 text-[11px] font-mono mb-1.5">{project.id <= 5 ? 'Solo project' : 'University project'}</p>
+                      <p className="text-blue-400/80 text-[11px] font-mono mb-1.5">{project.solo ? 'Solo project' : 'University project'}</p>
                       <p className="text-slate-500 text-xs mb-3 leading-relaxed">{project.desc}</p>
                       <ul className="space-y-1 mb-3">
                         {project.achievements.map((a, j) => (

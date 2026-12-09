@@ -150,3 +150,53 @@
   inset: 0;
   pointer-events: none;
 }
+
+/* ---------- Section building blocks (dark first, light overrides below) ---------- */
+:root {
+  --accent: #60a5fa;
+  --accent-ink: #93c5fd;
+  --accent-soft: rgba(59, 130, 246, 0.1);
+  --line: rgba(255, 255, 255, 0.1);
+  --ink: #f1f5f9;
+}
+.light {
+  --accent: #2563eb;
+  --accent-ink: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.08);
+  --line: rgba(15, 23, 42, 0.1);
+  --ink: #0f172a;
+}
+
+@layer components {
+  .wrap { @apply max-w-7xl mx-auto px-4 sm:px-6; }
+  .section { @apply py-24 relative; }
+  .eyebrow { @apply text-blue-400 font-mono text-sm tracking-widest uppercase; }
+  .h2 { @apply section-heading mt-3 text-white; }
+  .lead { @apply text-slate-400 text-lg mt-3 max-w-2xl leading-relaxed; }
+  .card { @apply glass-card p-6 transition-all duration-300 hover:border-blue-500/30; }
+  .chip { @apply inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono bg-blue-500/10 text-blue-300 border border-blue-500/20; }
+  .link { @apply inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors; }
+  .muted { @apply text-slate-400; }
+  .faint { @apply text-slate-500; }
+  .rule { border-color: var(--line); }
+  .panel { @apply rounded-xl border border-white/10 bg-white/[0.03]; }
+  .field { @apply mt-1.5 w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition focus:border-blue-500/60; }
+  .reveal { animation: reveal 0.6s ease-out both; }
+}
+
+.light .h2 { @apply text-slate-900; }
+.light .muted { @apply text-slate-600; }
+.light .faint { @apply text-slate-500; }
+.light .lead { @apply text-slate-600; }
+.light .chip { @apply bg-blue-50 text-blue-700 border-blue-200; }
+.light .panel { @apply border-slate-200 bg-white/60; }
+.light .field { @apply border-slate-300 bg-white text-slate-900; }
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

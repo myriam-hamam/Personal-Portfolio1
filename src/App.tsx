@@ -13,6 +13,7 @@ const Services = lazy(() => import('./components/Services'));
 const Certifications = lazy(() => import('./components/Certifications'));
 const Projects = lazy(() => import('./components/Projects'));
 const GitHub = lazy(() => import('./components/GitHub'));
+const CodingProfiles = lazy(() => import('./components/CodingProfiles'));
 const Experience = lazy(() => import('./components/Experience'));
 const Achievements = lazy(() => import('./components/Achievements'));
 const Resume = lazy(() => import('./components/Resume'));
@@ -55,6 +56,7 @@ export default function App() {
           <Certifications />
           <Projects />
           <GitHub />
+          <CodingProfiles />
           <Experience />
           <Achievements />
           <Resume />

@@ -19,7 +19,7 @@ export const personalInfo = {
   ],
 
   summary:
-    'Final-year Software Engineering student at MIU (graduating 2027). I build backend systems and APIs in C#/.NET, Java and Python, and I turn messy business processes into reliable, tested software.',
+    'Final-year Software Engineering student at MIU (graduating 2027). I build backend systems and APIs in C#/.NET, Java and Python, mobile features in Flutter with Supabase, and AI automations with human review. I care about clear architecture, automated tests and software that keeps working when something fails.',
 
   photo:  '/images/personal/1781819908438.jpg',
   photo2: '/images/personal/Me-Image2.jpg',
@@ -31,7 +31,7 @@ export const personalInfo = {
   linkedin: 'https://www.linkedin.com/in/myriam-hamam/',
 
   stats: {
-    projects:       9,
+    projects:       10,
     certifications: 8,
     technologies:   25,
     repositories:   15,
@@ -79,7 +79,8 @@ export const skillCategories: { id: string; label: string; color: string; skills
       { name: 'SQL & relational modelling', tier: 'Experienced' },
       { name: 'SQL Server',            tier: 'Working knowledge' },
       { name: 'MongoDB',               tier: 'Working knowledge' },
-      { name: 'Supabase',              tier: 'Familiar' },
+      { name: 'Supabase (Auth, Storage, Postgres)', tier: 'Working knowledge' },
+      { name: 'Row Level Security policies', tier: 'Working knowledge' },
     ],
   },
   {
@@ -106,7 +107,6 @@ export const skillCategories: { id: string; label: string; color: string; skills
       { name: 'GitHub Actions CI',     tier: 'Experienced' },
       { name: 'Docker / Compose',      tier: 'Experienced' },
       { name: 'Linux',                 tier: 'Working knowledge' },
-      { name: 'Rootless Docker sandboxing', tier: 'Familiar' },
       { name: 'AWS (EC2, S3, VPC, RDS, IAM)', tier: 'Familiar' },
       { name: 'Google Cloud',          tier: 'Familiar' },
     ],
@@ -135,7 +135,37 @@ export const skillCategories: { id: string; label: string; color: string; skills
       { name: 'React',                 tier: 'Working knowledge' },
       { name: 'HTML5 / CSS3',          tier: 'Working knowledge' },
       { name: 'Tailwind CSS',          tier: 'Working knowledge' },
-      { name: 'Flutter / Dart',        tier: 'Familiar' },
+    ],
+  },
+  {
+    id: 'mobile',
+    label: 'Mobile',
+    color: 'from-sky-500 to-indigo-400',
+    skills: [
+      { name: 'Flutter / Dart',        tier: 'Working knowledge' },
+      { name: 'Supabase Auth in Flutter (sign-up, login, reset)', tier: 'Working knowledge' },
+      { name: 'Async / await & Futures', tier: 'Working knowledge' },
+      { name: 'State with ChangeNotifier', tier: 'Working knowledge' },
+      { name: 'Navigation & auth-gated routes', tier: 'Working knowledge' },
+      { name: 'Secure session storage', tier: 'Working knowledge' },
+      { name: 'Image picking & avatar upload', tier: 'Working knowledge' },
+      { name: 'Flutter widget, unit & integration tests', tier: 'Working knowledge' },
+      { name: 'Android (Java / XML)',  tier: 'Familiar' },
+    ],
+  },
+  {
+    id: 'architecture',
+    label: 'Architecture & Reliability',
+    color: 'from-fuchsia-500 to-pink-400',
+    skills: [
+      { name: 'Human-in-the-loop approval gates', tier: 'Working knowledge' },
+      { name: 'Fallbacks & validation of AI output', tier: 'Working knowledge' },
+      { name: 'Structured logging (Serilog)', tier: 'Working knowledge' },
+      { name: 'Multi-agent architecture design', tier: 'Working knowledge' },
+      { name: 'Integration planning & service contracts', tier: 'Working knowledge' },
+      { name: 'Architecture documentation', tier: 'Working knowledge' },
+      { name: 'Sandboxed execution (rootless Docker)', tier: 'Familiar' },
+      { name: 'Fault injection & root-cause analysis', tier: 'Familiar' },
     ],
   },
   {
@@ -161,7 +191,6 @@ export const skillCategories: { id: string; label: string; color: string; skills
       { name: 'Jira',                  tier: 'Working knowledge' },
       { name: 'Postman',               tier: 'Working knowledge' },
       { name: 'Figma',                 tier: 'Familiar' },
-      { name: 'Android (Java / XML)',  tier: 'Familiar' },
     ],
   },
   {
@@ -230,6 +259,30 @@ export const services = [
     example: 'Moving raw SQL to prepared statements and adding output escaping to close injection and XSS holes.',
     icon:  'Wrench',
     color: 'from-cyan-500 to-blue-400',
+  },
+  {
+    title: 'Mobile App Features (Flutter)',
+    desc:  'Flutter screens backed by Supabase: sign-up and login, profiles, settings and photo upload, with widget and unit tests.',
+    problem: 'Your app needs accounts and profiles that work reliably and keep user data private.',
+    example: 'Register, login, password reset, edit profile and avatar upload, with session tokens kept in secure storage.',
+    icon:  'Smartphone',
+    color: 'from-sky-500 to-indigo-400',
+  },
+  {
+    title: 'Automated Testing & QA',
+    desc:  'Test plans and automated tests for existing code: unit, integration, API and UI tests, running in CI.',
+    problem: 'Every release breaks something, and nobody knows what is covered.',
+    example: 'Integration tests against a real database plus Selenium checks for the main user flows, run on every push.',
+    icon:  'ShieldCheck',
+    color: 'from-fuchsia-500 to-pink-400',
+  },
+  {
+    title: 'Architecture & Technical Docs',
+    desc:  'System design before building: components, data flow, integration points, failure handling and clear documentation.',
+    problem: 'The idea is clear but nobody has decided how the parts fit together or what happens when one fails.',
+    example: 'A component diagram, API contracts between services, approval points for risky actions, and a written plan the team can follow.',
+    icon:  'Layers',
+    color: 'from-teal-500 to-emerald-400',
   },
 ];
 
@@ -358,6 +411,7 @@ export type Project = {
   github: string | null;
   live: string | null;
   note?: string;
+  team?: string;
   solo?: boolean;
   featured: boolean;
   achievements: string[];
@@ -482,6 +536,24 @@ export const projects: Project[] = [
     ],
   },
   {
+    id:       10,
+    team:     'Team project · I built the auth & profile module',
+    title:    'Hidden Cairo (Mobile App)',
+    desc:     'Flutter + Supabase app for exploring historical places in Cairo. I built authentication, user profiles and settings.',
+    longDesc: 'University team project with five members. My module covers register, login, forgot and reset password, profile, edit profile, avatar upload and account settings, plus the database migration, security policies and tests for it.',
+    category: ['Mobile', 'Testing'],
+    tech:     ['Flutter', 'Dart', 'Supabase Auth', 'Supabase Storage', 'PostgreSQL', 'flutter_secure_storage', 'flutter_test'],
+    image:    null,
+    github:   'https://github.com/farahkhaledl/Hidden-Cairo',
+    live:     null,
+    featured: false,
+    achievements: [
+      'Auth screens, auth gate and routes; sessions kept in secure storage',
+      'Profiles table with Row Level Security and a private avatars bucket',
+      'Widget, unit and integration tests for the auth and profile journey',
+    ],
+  },
+  {
     id:       6,
     title:    'Advanced Network Design',
     desc:     'Enterprise network for a university HQ and branch in Cisco Packet Tracer: VLANs, OSPF/EIGRP, DHCP, NAT, site-to-site VPN and network services.',
@@ -601,7 +673,7 @@ export const coursework = [
   'Operating Systems',
   'Computer Networks',
   'Database Systems',
-  'Mobile Development',
+  'Mobile Device Application Development',
   'Artificial Intelligence',
   'Business Intelligence',
 ];
@@ -699,7 +771,8 @@ export const achievements = [
 // ──────────────────────────────────────────────────────────────
 export const faqItems = [
   { q: 'Are you available for freelance work or internships?', a: 'Yes. I am open to graduate roles, internships and small-to-medium freelance projects, especially backend, API, testing and automation work. Use the Contact section.' },
-  { q: 'What technologies do you specialize in?', a: 'Backend development with C#/ASP.NET Core, Java and Python, relational databases (PostgreSQL, MySQL), automated testing (xUnit, JUnit, pytest, Selenium) and CI with GitHub Actions. I also build automations that use AI models carefully.' },
+  { q: 'What technologies do you specialize in?', a: 'Backend development with C#/ASP.NET Core, Java and Python, relational databases (PostgreSQL, MySQL), automated testing (xUnit, JUnit, pytest, Selenium) and CI with GitHub Actions. I also build Flutter mobile features with Supabase and automations that use AI models carefully.' },
+  { q: 'Do you build mobile apps?', a: 'Yes, with Flutter and Supabase. In a university team project I built the full authentication and profile module: screens, routing, secure sessions, database security policies and tests.' },
   { q: 'Can you work remotely with international teams?', a: 'Yes. I work remotely from Cairo (UTC+2), write clear updates in English, and use GitHub for code review and collaboration.' },
   { q: 'What is your academic background?', a: 'Final-year B.Sc. Computer Science student at Misr International University, majoring in Software Engineering with a minor in Software Development. Expected graduation: 2027.' },
   { q: 'Have you worked with clients before?', a: 'Not as a freelancer yet. My experience comes from two internships, university projects and my own projects, which you can check on GitHub. For a first project I keep the scope small and clear.' },

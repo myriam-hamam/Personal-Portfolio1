@@ -127,7 +127,7 @@ function TypingText({ texts }: { texts: string[] }) {
 export default function Hero() {
 
   const stats = [
-    { value: personalInfo.stats.projects, label: 'Projects', suffix: '' },
+    { value: 80, label: 'Automated Tests', suffix: '' },
     { value: personalInfo.stats.certifications, label: 'Certifications & Training', suffix: '' },
     { value: personalInfo.stats.technologies, label: 'Technologies', suffix: '+' },
     { value: personalInfo.stats.repositories, label: 'Repositories', suffix: '+' },

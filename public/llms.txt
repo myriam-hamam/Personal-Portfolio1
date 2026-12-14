@@ -1,0 +1,18 @@
+# Myriam Hamam
+
+> Software engineer in Cairo, Egypt (also known as Myriam Youssef). Backend and API development in C#/.NET, Java and Python, full-stack web apps with React and TypeScript, automated testing, and AI integrations. Final-year B.Sc. Software Engineering at Misr International University, graduating 2027. Open to graduate and junior roles and freelance projects.
+
+## Profiles
+- [Portfolio](https://myriam-youssef.vercel.app/)
+- [LinkedIn](https://www.linkedin.com/in/myriam-hamam/)
+- [GitHub](https://github.com/myriam-hamam)
+- [CV (PDF)](https://myriam-youssef.vercel.app/documents/Myriam_Youssef_CV.pdf)
+
+## Selected projects
+- Inventory Management API: ASP.NET Core, PostgreSQL, JWT, Docker Compose, 80 automated tests with Testcontainers and GitHub Actions CI
+- Customer Message Triage: Python service that classifies customer messages and drafts replies with the Gemini API; a person approves every reply
+- AURA: React and TypeScript e-commerce web app with Supabase
+- Recruitment System (Java), TripLink (PHP, MySQL), Blink-to-Click (Python, OpenCV, MediaPipe)
+
+## Contact
+- Email: myriamhamam20@gmail.com
